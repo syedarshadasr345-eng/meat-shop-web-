@@ -28,6 +28,7 @@ const REVIEWS = [
 
 const WHATSAPP_NUMBER = "919952395634";
 const LANG_STORAGE_KEY = "asm_chicken_lang";
+const SLIDE_INTERVAL_MS = 4500;
 
 // Menu keys paired with their translation keys for dynamic rate & WhatsApp formatting
 const MENU_ITEMS = [
@@ -128,11 +129,8 @@ function updateMenuPricesAndLinks(lang = currentLang) {
   // Update generic Hero, Contact, and Floating WhatsApp links
   const genericMsg = t("whatsappHeroMsg", lang);
   const genericHref = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(genericMsg)}`;
-  ["hero-whatsapp-btn", "contact-whatsapp-btn", "floating-whatsapp"].forEach((id) => {
-    const el = document.getElementById(id);
-    if (el) {
-      el.href = genericHref;
-    }
+  document.querySelectorAll(".js-wa-hero").forEach((el) => {
+    el.href = genericHref;
   });
 
   const floatingWa = document.getElementById("floating-whatsapp");
@@ -171,7 +169,6 @@ function updateRatesStrip(lang = currentLang) {
     })
     .join("");
 
-  // Duplicate chips for seamless marquee loop
   track.innerHTML = chipsHtml + chipsHtml;
   strip.hidden = false;
 }
@@ -289,7 +286,7 @@ function updateOpenStatus(lang = currentLang) {
 }
 
 /**
- * Apply translations to all [data-i18n] elements and update <html lang> & title.
+ * Apply translations to all [data-i18n], [data-i18n-alt], and [data-i18n-aria] elements.
  */
 function applyLanguage(lang) {
   const validLang = window.ASM_TRANSLATIONS && window.ASM_TRANSLATIONS[lang] ? lang : "en";
@@ -314,6 +311,14 @@ function applyLanguage(lang) {
     }
   });
 
+  document.querySelectorAll("[data-i18n-aria]").forEach((el) => {
+    const key = el.getAttribute("data-i18n-aria");
+    const translated = t(key, validLang);
+    if (translated) {
+      el.setAttribute("aria-label", translated);
+    }
+  });
+
   const menuToggle = document.getElementById("menu-toggle");
   if (menuToggle) {
     menuToggle.setAttribute("aria-label", t("menuToggleLabel", validLang));
@@ -331,6 +336,139 @@ function applyLanguage(lang) {
   renderReviews(validLang);
   updateFooterExtras(validLang);
   saveLanguage(validLang);
+}
+
+/**
+ * Hero Banner Slider: auto-play, arrows, dots, keyboard navigation, touch swipe, and pause on hover/touch.
+ */
+function setupHeroSlider() {
+  const slider = document.getElementById("hero-slider");
+  const track = document.getElementById("slider-track");
+  const prevBtn = document.getElementById("slider-prev");
+  const nextBtn = document.getElementById("slider-next");
+  const dots = Array.from(document.querySelectorAll(".slider-dot"));
+  const slides = track ? Array.from(track.querySelectorAll(".hero-slide")) : [];
+
+  if (!slider || !track || slides.length === 0) return;
+
+  const prefersReduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  let activeIndex = 0;
+  let timerId = null;
+  let touchStartX = 0;
+  let touchStartY = 0;
+
+  function goToSlide(index) {
+    const total = slides.length;
+    activeIndex = ((index % total) + total) % total;
+    track.style.transform = `translateX(-${activeIndex * 100}%)`;
+
+    slides.forEach((slide, i) => {
+      slide.setAttribute("aria-hidden", i === activeIndex ? "false" : "true");
+    });
+
+    dots.forEach((dot, i) => {
+      const isCurrent = i === activeIndex;
+      dot.classList.toggle("is-active", isCurrent);
+      dot.setAttribute("aria-pressed", isCurrent ? "true" : "false");
+    });
+  }
+
+  function stopAutoPlay() {
+    if (timerId !== null) {
+      window.clearInterval(timerId);
+      timerId = null;
+    }
+  }
+
+  function startAutoPlay() {
+    if (prefersReduced || timerId !== null) return;
+    timerId = window.setInterval(() => {
+      goToSlide(activeIndex + 1);
+    }, SLIDE_INTERVAL_MS);
+  }
+
+  function restartAutoPlay() {
+    stopAutoPlay();
+    startAutoPlay();
+  }
+
+  if (prevBtn) {
+    prevBtn.addEventListener("click", () => {
+      goToSlide(activeIndex - 1);
+      restartAutoPlay();
+    });
+  }
+
+  if (nextBtn) {
+    nextBtn.addEventListener("click", () => {
+      goToSlide(activeIndex + 1);
+      restartAutoPlay();
+    });
+  }
+
+  dots.forEach((dot, index) => {
+    dot.addEventListener("click", () => {
+      goToSlide(index);
+      restartAutoPlay();
+    });
+  });
+
+  // Pause on hover or keyboard focus inside the slider
+  slider.addEventListener("mouseenter", stopAutoPlay);
+  slider.addEventListener("mouseleave", startAutoPlay);
+  slider.addEventListener("focusin", stopAutoPlay);
+  slider.addEventListener("focusout", startAutoPlay);
+
+  // Keyboard Left/Right arrow support when focused inside slider
+  slider.addEventListener("keydown", (event) => {
+    if (event.key === "ArrowLeft") {
+      event.preventDefault();
+      goToSlide(activeIndex - 1);
+      restartAutoPlay();
+    } else if (event.key === "ArrowRight") {
+      event.preventDefault();
+      goToSlide(activeIndex + 1);
+      restartAutoPlay();
+    }
+  });
+
+  // Mobile swipe & pause on touch
+  slider.addEventListener("touchstart", (event) => {
+    stopAutoPlay();
+    if (event.touches && event.touches.length === 1) {
+      touchStartX = event.touches[0].clientX;
+      touchStartY = event.touches[0].clientY;
+    }
+  }, { passive: true });
+
+  slider.addEventListener("touchend", (event) => {
+    if (event.changedTouches && event.changedTouches.length === 1) {
+      const dx = event.changedTouches[0].clientX - touchStartX;
+      const dy = event.changedTouches[0].clientY - touchStartY;
+      if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy)) {
+        goToSlide(dx < 0 ? activeIndex + 1 : activeIndex - 1);
+      }
+    }
+    startAutoPlay();
+  }, { passive: true });
+
+  goToSlide(0);
+  startAutoPlay();
+}
+
+/**
+ * Sticky navbar shadow when scrolling down.
+ */
+function setupStickyShadow() {
+  const header = document.querySelector(".site-header");
+  if (!header) return;
+
+  function onScroll() {
+    header.classList.toggle("is-scrolled", window.scrollY > 10);
+  }
+
+  onScroll();
+  window.addEventListener("scroll", onScroll, { passive: true });
 }
 
 /**
@@ -453,7 +591,9 @@ function escapeHtml(str) {
 }
 
 document.addEventListener("DOMContentLoaded", () => {
+  setupStickyShadow();
   setupMobileMenu();
+  setupHeroSlider();
   setupSectionReveal();
   setupYearsCounter();
 
