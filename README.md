@@ -8,7 +8,7 @@
 
 📍 Konavattam, Vellore &nbsp;|&nbsp; 🕓 Open every day, 4:00 am – 3:30 pm &nbsp;|&nbsp; ✅ 100% Halal
 
-[🌐 **Visit the Website**](https://YOUR-VERCEL-LINK.vercel.app)
+[🌐 **Visit the Website**](https://asm-chicken-centre.vercel.app)
 
 </div>
 
