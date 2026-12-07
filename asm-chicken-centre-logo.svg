@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512" role="img" aria-label="ASM Chicken Centre logo">
+  <!-- Outer crimson circle -->
+  <circle cx="256" cy="256" r="246" fill="#C8102E"/>
+  <!-- Inner white ring -->
+  <circle cx="256" cy="256" r="228" fill="none" stroke="#FFFFFF" stroke-width="6"/>
+
+  <!-- Chicken standing above ASM -->
+  <g id="chicken-emblem" transform="translate(-4, -3)">
+    <!-- Legs -->
+    <rect x="242" y="180" width="6" height="23" rx="2" fill="#F9B923"/>
+    <rect x="262" y="180" width="6" height="23" rx="2" fill="#F9B923"/>
+    <!-- Beak (left) -->
+    <polygon points="203,102 178,110 204,117" fill="#F9B923"/>
+    <!-- Wattle -->
+    <path d="M201 116c-5 5-4 14 2 16 6 2 10-5 8-12-1-4-6-6-10-4z" fill="#FFD147"/>
+    <!-- Comb -->
+    <path d="M202 91c-1-10 9-15 15-9 5-10 19-7 18 4 8-2 13 7 6 13-4 4-11 2-15 0-6 2-15 1-20-3-3-1-4-3-4-5z" fill="#FFD147"/>
+    <!-- White chicken body, head, and twin tail feathers -->
+    <path d="M214 144c-11-11-16-24-14-36 2-12 12-19 23-18 11 1 17 11 15 22-1 6 1 12 8 16 11 6 25 5 35-4 12-11 21-33 27-55 3 15 2 31-5 44 12-10 20-23 26-38 2 22-6 48-32 67 6 9 8 20 4 30-7 16-24 25-44 25-23 0-43-14-48-34-2-7 1-14 5-19z" fill="#FFFFFF"/>
+    <!-- Subtle grey wing -->
+    <ellipse cx="262" cy="158" rx="18" ry="10" transform="rotate(-12 262 158)" fill="#EAEAEA"/>
+    <!-- Eye -->
+    <circle cx="213" cy="103" r="3.6" fill="#C8102E"/>
+  </g>
+
+  <!-- ASM Bold Italic Wordmark -->
+  <text x="256" y="294" text-anchor="middle" fill="#FFFFFF" font-family="'Arial Black', 'Segoe UI Black', 'Helvetica Neue', Arial, sans-serif" font-size="130" font-weight="900" font-style="italic" letter-spacing="2">ASM</text>
+
+  <!-- Yellow CHICKEN CENTRE Banner -->
+  <rect x="102" y="308" width="308" height="40" rx="9" fill="#FFD147"/>
+  <text x="256" y="336" text-anchor="middle" fill="#1F2A2E" font-family="'Plus Jakarta Sans', 'Segoe UI', Arial, sans-serif" font-size="24" font-weight="800" letter-spacing="0.5">CHICKEN CENTRE</text>
+
+  <!-- Tamil Subtitle -->
+  <text x="256" y="390" text-anchor="middle" fill="#FFFFFF" font-family="'Noto Sans Tamil', 'Nirmala UI', 'Latha', sans-serif" font-size="31" font-weight="500">சிக்கன் சென்டர்</text>
+
+  <!-- Green HALAL Pill -->
+  <rect x="198" y="410" width="116" height="40" rx="20" fill="#178A3E" stroke="#FFFFFF" stroke-width="3.5"/>
+  <text x="256" y="437" text-anchor="middle" fill="#FFFFFF" font-family="'Plus Jakarta Sans', 'Segoe UI', Arial, sans-serif" font-size="20" font-weight="700" letter-spacing="1">HALAL</text>
+</svg>

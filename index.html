@@ -1,0 +1,582 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ASM Chicken Centre | Fresh Chicken in Konavattam, Vellore</title>
+  <meta name="description" content="ASM Chicken Centre in Konavattam, Vellore serves fresh, 100% halal, farm-to-shop chicken for over 20 years. Open every day 4:00 am to 3:30 pm. Call +91 99523 95634.">
+
+  <!-- Open Graph Tags -->
+  <meta property="og:title" content="ASM Chicken Centre | Fresh Chicken in Konavattam, Vellore">
+  <meta property="og:description" content="Fresh, premium quality chicken straight from the farm. Hygienically cleaned with zero added water weight and 100% halal cut.">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="en_IN">
+  <meta property="og:image" content="asm-chicken-centre-logo.svg?v=2">
+
+  <!-- Favicon (SVG + simplified PNG fallback for small tab sizes) -->
+  <link rel="icon" type="image/svg+xml" href="asm-chicken-centre-logo.svg?v=2">
+  <link rel="alternate icon" type="image/png" sizes="64x64" href="favicon.png?v=2">
+
+  <!-- Google Fonts: Plus Jakarta Sans (English) + Noto Sans Tamil + Noto Sans Devanagari (Hindi) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;600;700&family=Noto+Sans+Tamil:wght@400;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="style.css">
+
+  <!-- LocalBusiness Structured Data -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "LocalBusiness",
+    "name": "ASM Chicken Centre",
+    "logo": "asm-chicken-centre-logo.svg?v=2",
+    "image": "asm-chicken-centre-logo.svg?v=2",
+    "telephone": "+91 99523 95634",
+    "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "200/1, Bangalore Road, Konavattam",
+      "addressLocality": "Vellore",
+      "addressRegion": "Tamil Nadu",
+      "postalCode": "632013",
+      "addressCountry": "IN"
+    },
+    "openingHoursSpecification": [
+      {
+        "@type": "OpeningHoursSpecification",
+        "dayOfWeek": [
+          "Monday",
+          "Tuesday",
+          "Wednesday",
+          "Thursday",
+          "Friday",
+          "Saturday",
+          "Sunday"
+        ],
+        "opens": "04:00",
+        "closes": "15:30"
+      }
+    ]
+  }
+  </script>
+
+  <!-- Data & App Scripts -->
+  <script defer src="rates.js"></script>
+  <script defer src="translations.js"></script>
+  <script defer src="script.js"></script>
+</head>
+<body>
+  <!-- Scrolling Today's Rates Strip (automatically hidden when all rates in rates.js are empty) -->
+  <div id="rates-strip" class="rates-strip" hidden aria-live="polite">
+    <div class="rates-strip-inner">
+      <span class="rates-strip-label" data-i18n="todaysRatesLabel">Today's Rates:</span>
+      <div class="rates-marquee">
+        <div id="rates-track" class="rates-track"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 1. HEADER -->
+  <header class="site-header" id="top">
+    <div class="container header-inner">
+      <a href="#top" class="brand" aria-label="ASM Chicken Centre Home">
+        <img src="asm-chicken-centre-logo.svg?v=2" alt="ASM Chicken Centre logo" class="brand-logo" width="44" height="44">
+        <span class="brand-text">
+          <span class="brand-name" data-i18n="shopName">ASM Chicken Centre</span>
+          <span class="brand-sub" data-i18n="taglineShort">Konavattam, Vellore</span>
+        </span>
+      </a>
+
+      <!-- Live Open / Closed Badge -->
+      <div class="header-status-group">
+        <span id="open-status-badge" class="status-badge status-closed" aria-live="polite">
+          <span class="status-dot" aria-hidden="true"></span>
+          <span class="status-text" data-i18n="closedNow">Closed now</span>
+        </span>
+      </div>
+
+      <!-- Language Switcher -->
+      <div class="lang-switcher" role="group" aria-label="Language selector">
+        <button type="button" class="lang-btn is-active" data-lang="en" aria-pressed="true">EN</button>
+        <button type="button" class="lang-btn" data-lang="ta" aria-pressed="false">தமிழ்</button>
+        <button type="button" class="lang-btn" data-lang="hi" aria-pressed="false">हिंदी</button>
+      </div>
+
+      <!-- Mobile Hamburger Button -->
+      <button type="button" id="menu-toggle" class="menu-toggle" aria-expanded="false" aria-controls="primary-nav" aria-label="Toggle navigation menu">
+        <span class="hamburger-line" aria-hidden="true"></span>
+        <span class="hamburger-line" aria-hidden="true"></span>
+        <span class="hamburger-line" aria-hidden="true"></span>
+      </button>
+
+      <!-- Navigation Links & Call CTA -->
+      <nav id="primary-nav" class="primary-nav" aria-label="Primary navigation">
+        <ul class="nav-list">
+          <li><a href="#menu" class="nav-link" data-i18n="navMenu">Menu</a></li>
+          <li><a href="#about" class="nav-link" data-i18n="navAbout">About</a></li>
+          <li><a href="#delivery" class="nav-link" data-i18n="navDelivery">Delivery</a></li>
+          <li><a href="#contact" class="nav-link" data-i18n="navContact">Contact</a></li>
+        </ul>
+        <a href="tel:+919952395634" class="btn btn-red nav-call-btn">
+          <svg class="btn-icon" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M6.62 10.79a15.05 15.05 0 0 0 6.59 6.59l2.2-2.2a1 1 0 0 1 1.01-.24c1.12.37 2.33.57 3.58.57a1 1 0 0 1 1 1V20a1 1 0 0 1-1 1C10.61 21 3 13.39 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.46.57 3.58a1 1 0 0 1-.25 1.01l-2.2 2.2z"/></svg>
+          <span data-i18n="callNow">Call now</span>
+        </a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- 2. HERO SECTION (Charcoal Accent Section #1) -->
+    <section class="hero section-charcoal" aria-labelledby="hero-heading">
+      <div class="container hero-grid">
+        <div class="hero-content">
+          <div class="hero-badges">
+            <span class="eyebrow-pill" data-i18n="heroEyebrow">Serving Vellore for 20+ Years</span>
+            <span class="halal-badge">
+              <svg class="badge-icon" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M9 16.17 4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>
+              <span data-i18n="halalBadge">100% Halal Cut</span>
+            </span>
+          </div>
+
+          <h1 id="hero-heading" class="hero-title" data-i18n="heroTitle">Fresh, premium quality chicken, straight from the farm</h1>
+          <p class="hero-subtitle" data-i18n="heroSubtitle">Hygienically cleaned with zero added water weight and 100% halal cut. Open every day from 4:00 am to 3:30 pm.</p>
+
+          <div class="hero-actions">
+            <a id="hero-whatsapp-btn" href="https://wa.me/919952395634?text=Hello%20ASM%20Chicken%20Centre%2C%20I%20would%20like%20to%20place%20an%20order." target="_blank" rel="noopener" class="btn btn-yellow btn-lg">
+              <svg class="btn-icon" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12.04 2a10 10 0 0 0-8.66 15l-1.35 4.93 5.05-1.32A10 10 0 1 0 12.04 2zm5.82 14.12c-.25.7-1.43 1.34-1.98 1.42-.52.08-1.18.11-1.9-.12-.44-.14-1-.33-1.72-.64-3.02-1.3-4.99-4.35-5.14-4.55-.15-.2-1.23-1.64-1.23-3.13 0-1.49.78-2.22 1.06-2.52.28-.3.6-.38.8-.38h.58c.19 0 .44-.07.69.52.25.61.86 2.1.94 2.25.07.15.12.33.02.53-.1.2-.15.33-.3.5-.15.18-.32.4-.45.54-.15.15-.31.31-.13.61.18.3.79 1.3 1.7 2.11 1.17 1.04 2.15 1.36 2.45 1.51.3.15.48.13.66-.08.18-.2.76-.88.96-1.18.2-.3.4-.25.68-.15.28.1 1.77.83 2.07.98.3.15.5.23.58.35.08.13.08.73-.17 1.43z"/></svg>
+              <span data-i18n="orderWhatsApp">Order on WhatsApp</span>
+            </a>
+            <a href="tel:+919952395634" class="btn btn-red btn-lg">
+              <svg class="btn-icon" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M6.62 10.79a15.05 15.05 0 0 0 6.59 6.59l2.2-2.2a1 1 0 0 1 1.01-.24c1.12.37 2.33.57 3.58.57a1 1 0 0 1 1 1V20a1 1 0 0 1-1 1C10.61 21 3 13.39 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.46.57 3.58a1 1 0 0 1-.25 1.01l-2.2 2.2z"/></svg>
+              <span data-i18n="callNow">Call now</span>
+            </a>
+          </div>
+        </div>
+
+        <div class="hero-visual">
+          <div class="hero-placeholder-card">
+            <img src="images/hero-chicken.jpg" alt="Fresh chicken at ASM Chicken Centre" data-i18n-alt="heroImgAlt" width="360" height="280" fetchpriority="high" class="hero-photo" onerror="this.hidden=true;if(this.nextElementSibling)this.nextElementSibling.hidden=false;">
+            <svg viewBox="0 0 360 280" class="placeholder-svg" aria-hidden="true" hidden>
+              <rect width="360" height="280" rx="20" fill="#2A373C"/>
+              <circle cx="285" cy="65" r="42" fill="#FFC93C" opacity="0.18"/>
+              <circle cx="75" cy="215" r="52" fill="#C8102E" opacity="0.22"/>
+              <!-- Stylized farm sun & hills -->
+              <circle cx="180" cy="118" r="74" fill="#1F2A2E" stroke="#FFC93C" stroke-width="3"/>
+              <!-- Stylized chicken silhouette -->
+              <path d="M150 96c5-17 18-26 32-22 6-9 19-10 26-2 10-4 19 4 17 15-2 7-8 13-15 16l6 9c6 12 4 27-6 36-12 13-34 14-49 3-13-10-19-27-13-42 2-5 3-10 2-13z" fill="#FFC93C"/>
+              <path d="M214 100l19 6-15 11z" fill="#C8102E"/>
+              <circle cx="197" cy="97" r="4.5" fill="#1F2A2E"/>
+              <!-- Decorative freshness leaves -->
+              <path d="M118 208c20-12 44-12 62 0-18 12-42 12-62 0z" fill="#1B8A3E"/>
+              <path d="M180 208c20-12 44-12 62 0-18 12-42 12-62 0z" fill="#1B8A3E" opacity="0.85"/>
+            </svg>
+            <p class="placeholder-caption" data-i18n="heroImgCaption">Fresh Farm-to-Shop Poultry</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. MENU SECTION -->
+    <section id="menu" class="section section-light reveal" aria-labelledby="menu-heading">
+      <div class="container">
+        <div class="section-header">
+          <h2 id="menu-heading" class="section-title" data-i18n="menuTitle">Our Fresh Daily Menu</h2>
+          <p class="section-subtitle" data-i18n="menuSubtitle">Cleaned carefully to order with zero extra water weight. Tap any cut to order directly on WhatsApp.</p>
+        </div>
+
+        <div class="menu-grid">
+          <!-- Item 1: Live chicken (full) -->
+          <article class="menu-card">
+            <div class="menu-thumb">
+              <img src="images/live-chicken.jpg" alt="Fresh live broiler chicken at ASM Chicken Centre" data-i18n-alt="itemLiveAlt" width="400" height="300" loading="lazy" class="menu-img" onerror="this.hidden=true;if(this.nextElementSibling)this.nextElementSibling.hidden=false;">
+              <svg viewBox="0 0 120 90" class="menu-svg menu-fallback" aria-hidden="true" hidden>
+                <rect width="120" height="90" rx="12" fill="#FFF7E0"/>
+                <path d="M44 33c3-10 11-16 19-13 4-6 12-6 17-1 6-2 12 3 10 10-1 4-5 8-9 10l4 6c4 7 2 16-4 22-8 8-22 9-31 2-8-6-12-17-8-26 1-4 2-7 2-10z" fill="#C8102E"/>
+                <path d="M84 36l11 3-9 7z" fill="#FFC93C"/>
+                <circle cx="74" cy="34" r="2.8" fill="#FFFFFF"/>
+              </svg>
+            </div>
+            <div class="menu-body">
+              <h3 class="menu-title" data-i18n="itemLiveTitle">Live chicken (full)</h3>
+              <p class="menu-desc" data-i18n="itemLiveDesc">Healthy whole farm bird, freshly selected and dressed cleanly to your preference.</p>
+              <div class="menu-price" data-rate-key="live-chicken">Today's price: ask on WhatsApp</div>
+              <a href="https://wa.me/919952395634?text=Hello%20ASM%20Chicken%20Centre%2C%20I%20would%20like%20to%20order%3A%20Live%20chicken%20(full)" target="_blank" rel="noopener" class="btn btn-yellow menu-order-btn" data-order-item="itemLiveTitle">
+                <span data-i18n="orderWhatsApp">Order on WhatsApp</span>
+              </a>
+            </div>
+          </article>
+
+          <!-- Item 2: Chicken with skin -->
+          <article class="menu-card">
+            <div class="menu-thumb">
+              <img src="images/with-skin.jpg" alt="Fresh whole chicken with skin" data-i18n-alt="itemWithSkinAlt" width="400" height="300" loading="lazy" class="menu-img" onerror="this.hidden=true;if(this.nextElementSibling)this.nextElementSibling.hidden=false;">
+              <svg viewBox="0 0 120 90" class="menu-svg menu-fallback" aria-hidden="true" hidden>
+                <rect width="120" height="90" rx="12" fill="#FDECEF"/>
+                <ellipse cx="60" cy="48" rx="30" ry="20" fill="#FFC93C" stroke="#C8102E" stroke-width="3"/>
+                <circle cx="48" cy="44" r="4" fill="#C8102E" opacity="0.25"/>
+                <circle cx="70" cy="52" r="5" fill="#C8102E" opacity="0.25"/>
+                <path d="M86 44c6-3 11 0 11 5s-5 8-11 5" fill="#FFFFFF" stroke="#1F2A2E" stroke-width="2.5"/>
+              </svg>
+            </div>
+            <div class="menu-body">
+              <h3 class="menu-title" data-i18n="itemWithSkinTitle">Chicken with skin</h3>
+              <p class="menu-desc" data-i18n="itemWithSkinDesc">Tender curry-cut or whole chicken with natural skin for rich, traditional flavour.</p>
+              <div class="menu-price" data-rate-key="with-skin">Today's price: ask on WhatsApp</div>
+              <a href="https://wa.me/919952395634?text=Hello%20ASM%20Chicken%20Centre%2C%20I%20would%20like%20to%20order%3A%20Chicken%20with%20skin" target="_blank" rel="noopener" class="btn btn-yellow menu-order-btn" data-order-item="itemWithSkinTitle">
+                <span data-i18n="orderWhatsApp">Order on WhatsApp</span>
+              </a>
+            </div>
+          </article>
+
+          <!-- Item 3: Skinless chicken -->
+          <article class="menu-card">
+            <div class="menu-thumb">
+              <img src="images/skinless.jpg" alt="Fresh skinless chicken breast pieces" data-i18n-alt="itemSkinlessAlt" width="400" height="300" loading="lazy" class="menu-img" onerror="this.hidden=true;if(this.nextElementSibling)this.nextElementSibling.hidden=false;">
+              <svg viewBox="0 0 120 90" class="menu-svg menu-fallback" aria-hidden="true" hidden>
+                <rect width="120" height="90" rx="12" fill="#EDF7F0"/>
+                <rect x="26" y="26" width="30" height="22" rx="8" fill="#C8102E"/>
+                <rect x="62" y="24" width="32" height="24" rx="8" fill="#E03E52"/>
+                <rect x="40" y="48" width="38" height="22" rx="8" fill="#B00E28"/>
+                <path d="M35 37h12M70 36h14M50 59h18" stroke="#FFC93C" stroke-width="2.5" stroke-linecap="round"/>
+              </svg>
+            </div>
+            <div class="menu-body">
+              <h3 class="menu-title" data-i18n="itemSkinlessTitle">Skinless chicken</h3>
+              <p class="menu-desc" data-i18n="itemSkinlessDesc">Cleanly skinned, lean, ready-to-cook pieces with zero added water weight.</p>
+              <div class="menu-price" data-rate-key="skinless">Today's price: ask on WhatsApp</div>
+              <a href="https://wa.me/919952395634?text=Hello%20ASM%20Chicken%20Centre%2C%20I%20would%20like%20to%20order%3A%20Skinless%20chicken" target="_blank" rel="noopener" class="btn btn-yellow menu-order-btn" data-order-item="itemSkinlessTitle">
+                <span data-i18n="orderWhatsApp">Order on WhatsApp</span>
+              </a>
+            </div>
+          </article>
+
+          <!-- Item 4: Boneless chicken -->
+          <article class="menu-card">
+            <div class="menu-thumb">
+              <img src="images/boneless.jpg" alt="Fresh boneless chicken cubes" data-i18n-alt="itemBonelessAlt" width="400" height="300" loading="lazy" class="menu-img" onerror="this.hidden=true;if(this.nextElementSibling)this.nextElementSibling.hidden=false;">
+              <svg viewBox="0 0 120 90" class="menu-svg menu-fallback" aria-hidden="true" hidden>
+                <rect width="120" height="90" rx="12" fill="#FFF7E0"/>
+                <rect x="24" y="25" width="22" height="20" rx="6" fill="#C8102E"/>
+                <rect x="50" y="22" width="24" height="20" rx="6" fill="#D92B44"/>
+                <rect x="78" y="28" width="20" height="20" rx="6" fill="#C8102E"/>
+                <rect x="34" y="49" width="24" height="20" rx="6" fill="#D92B44"/>
+                <rect x="63" y="48" width="24" height="20" rx="6" fill="#C8102E"/>
+              </svg>
+            </div>
+            <div class="menu-body">
+              <h3 class="menu-title" data-i18n="itemBonelessTitle">Boneless chicken</h3>
+              <p class="menu-desc" data-i18n="itemBonelessDesc">Soft, pure boneless cubes ideal for biriyani, fries, gravies, and grills.</p>
+              <div class="menu-price" data-rate-key="boneless">Today's price: ask on WhatsApp</div>
+              <a href="https://wa.me/919952395634?text=Hello%20ASM%20Chicken%20Centre%2C%20I%20would%20like%20to%20order%3A%20Boneless%20chicken" target="_blank" rel="noopener" class="btn btn-yellow menu-order-btn" data-order-item="itemBonelessTitle">
+                <span data-i18n="orderWhatsApp">Order on WhatsApp</span>
+              </a>
+            </div>
+          </article>
+
+          <!-- Item 5: Chicken legs -->
+          <article class="menu-card">
+            <div class="menu-thumb">
+              <img src="images/chicken-legs.jpg" alt="Fresh chicken legs and drumsticks" data-i18n-alt="itemLegsAlt" width="400" height="300" loading="lazy" class="menu-img" onerror="this.hidden=true;if(this.nextElementSibling)this.nextElementSibling.hidden=false;">
+              <svg viewBox="0 0 120 90" class="menu-svg menu-fallback" aria-hidden="true" hidden>
+                <rect width="120" height="90" rx="12" fill="#FDECEF"/>
+                <path d="M36 28c14-8 32-2 36 11 3 10-4 21-15 23l-17 10c-4 2-8 0-10-4-2-4 0-8 4-10l8-5c-11-5-14-19-6-25z" fill="#C8102E"/>
+                <circle cx="30" cy="67" r="5" fill="#FFFFFF" stroke="#1F2A2E" stroke-width="2"/>
+                <path d="M62 28c11-6 25-2 28 8 2 8-3 16-12 18l-13 8c-3 2-7 0-8-3-2-3 0-7 3-8l6-4c-8-4-11-15-4-19z" fill="#FFC93C" stroke="#1F2A2E" stroke-width="2"/>
+              </svg>
+            </div>
+            <div class="menu-body">
+              <h3 class="menu-title" data-i18n="itemLegsTitle">Chicken legs</h3>
+              <p class="menu-desc" data-i18n="itemLegsDesc">Juicy drumsticks and whole leg quarters, great for roasting and tandoori.</p>
+              <div class="menu-price" data-rate-key="chicken-legs">Today's price: ask on WhatsApp</div>
+              <a href="https://wa.me/919952395634?text=Hello%20ASM%20Chicken%20Centre%2C%20I%20would%20like%20to%20order%3A%20Chicken%20legs" target="_blank" rel="noopener" class="btn btn-yellow menu-order-btn" data-order-item="itemLegsTitle">
+                <span data-i18n="orderWhatsApp">Order on WhatsApp</span>
+              </a>
+            </div>
+          </article>
+
+          <!-- Item 6: Chicken wings -->
+          <article class="menu-card">
+            <div class="menu-thumb">
+              <img src="images/chicken-wings.jpg" alt="Fresh raw chicken wings" data-i18n-alt="itemWingsAlt" width="400" height="300" loading="lazy" class="menu-img" onerror="this.hidden=true;if(this.nextElementSibling)this.nextElementSibling.hidden=false;">
+              <svg viewBox="0 0 120 90" class="menu-svg menu-fallback" aria-hidden="true" hidden>
+                <rect width="120" height="90" rx="12" fill="#EDF7F0"/>
+                <path d="M26 52c8-16 26-26 44-22 10 2 18 9 24 18-13 5-27 11-39 20-9 6-22 4-28-4-3-4-4-8-1-12z" fill="#C8102E"/>
+                <path d="M40 50c12-10 26-14 40-10" stroke="#FFC93C" stroke-width="4" stroke-linecap="round" fill="none"/>
+              </svg>
+            </div>
+            <div class="menu-body">
+              <h3 class="menu-title" data-i18n="itemWingsTitle">Chicken wings</h3>
+              <p class="menu-desc" data-i18n="itemWingsDesc">Fresh, meaty wings trimmed cleanly for crispy starters and snacks.</p>
+              <div class="menu-price" data-rate-key="chicken-wings">Today's price: ask on WhatsApp</div>
+              <a href="https://wa.me/919952395634?text=Hello%20ASM%20Chicken%20Centre%2C%20I%20would%20like%20to%20order%3A%20Chicken%20wings" target="_blank" rel="noopener" class="btn btn-yellow menu-order-btn" data-order-item="itemWingsTitle">
+                <span data-i18n="orderWhatsApp">Order on WhatsApp</span>
+              </a>
+            </div>
+          </article>
+
+          <!-- Item 7: Eggs -->
+          <article class="menu-card">
+            <div class="menu-thumb">
+              <img src="images/eggs.jpg" alt="Farm fresh eggs with hen" data-i18n-alt="itemEggsAlt" width="400" height="300" loading="lazy" class="menu-img" onerror="this.hidden=true;if(this.nextElementSibling)this.nextElementSibling.hidden=false;">
+              <svg viewBox="0 0 120 90" class="menu-svg menu-fallback" aria-hidden="true" hidden>
+                <rect width="120" height="90" rx="12" fill="#FFF7E0"/>
+                <ellipse cx="44" cy="48" rx="16" ry="22" fill="#FFFFFF" stroke="#1F2A2E" stroke-width="2.5"/>
+                <ellipse cx="74" cy="46" rx="16" ry="22" fill="#FFC93C" stroke="#1F2A2E" stroke-width="2.5"/>
+                <ellipse cx="59" cy="54" rx="15" ry="20" fill="#FFFDF7" stroke="#C8102E" stroke-width="2.5"/>
+              </svg>
+            </div>
+            <div class="menu-body">
+              <h3 class="menu-title" data-i18n="itemEggsTitle">Eggs</h3>
+              <p class="menu-desc" data-i18n="itemEggsDesc">Clean, farm-fresh eggs packed carefully for daily home cooking.</p>
+              <div class="menu-price" data-rate-key="eggs">Today's price: ask on WhatsApp</div>
+              <a href="https://wa.me/919952395634?text=Hello%20ASM%20Chicken%20Centre%2C%20I%20would%20like%20to%20order%3A%20Eggs" target="_blank" rel="noopener" class="btn btn-yellow menu-order-btn" data-order-item="itemEggsTitle">
+                <span data-i18n="orderWhatsApp">Order on WhatsApp</span>
+              </a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. ABOUT US SECTION -->
+    <section id="about" class="section section-tinted reveal" aria-labelledby="about-heading">
+      <div class="container about-grid">
+        <div class="about-highlight-card">
+          <div class="years-stat">
+            <span id="years-counter" class="years-number" data-target="20">20+</span>
+            <span class="years-label" data-i18n="aboutYearsSuffix">Years</span>
+          </div>
+          <p class="years-caption" data-i18n="aboutYearsCaption">Serving Fresh Chicken in Vellore</p>
+          <div class="halal-badge halal-badge-lg">
+            <svg class="badge-icon" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M9 16.17 4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>
+            <span data-i18n="halalBadge">100% Halal Cut</span>
+          </div>
+          <!-- PHOTO PLACEHOLDER: replace with <img src="images/shop-front.jpg" alt="ASM Chicken Centre shop"> -->
+          <svg viewBox="0 0 240 120" class="about-svg" aria-hidden="true">
+            <rect width="240" height="120" rx="14" fill="#1F2A2E"/>
+            <rect x="20" y="24" width="200" height="72" rx="10" fill="#2A373C"/>
+            <path d="M20 46h200" stroke="#FFC93C" stroke-width="4"/>
+            <rect x="44" y="58" width="60" height="26" rx="4" fill="#C8102E"/>
+            <rect x="122" y="58" width="76" height="26" rx="4" fill="#1B8A3E"/>
+            <text x="120" y="40" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11" font-weight="700" fill="#FFFFFF">ASM CHICKEN CENTRE</text>
+          </svg>
+        </div>
+
+        <div class="about-content">
+          <h2 id="about-heading" class="section-title" data-i18n="aboutTitle">About Us</h2>
+          <p class="about-body" data-i18n="aboutBody">
+            ASM Chicken Centre has been serving fresh chicken for more than 20 years, owned by Mr. A. Syed Rasool. Our live chicken comes straight from the farm to our shop. We clean it carefully, without using extra water to add weight and without any unhygienic practices. All our chicken is cut the halal way.
+          </p>
+
+          <p class="about-owner">
+            <strong data-i18n="aboutOwnerLabel">Owner:</strong>
+            <span data-i18n="aboutOwnerName">Mr. A. Syed Rasool</span>
+          </p>
+
+          <ul class="trust-grid">
+            <li class="trust-item">
+              <span class="trust-dot" aria-hidden="true"></span>
+              <span data-i18n="trustFarm">Straight from the Farm</span>
+            </li>
+            <li class="trust-item">
+              <span class="trust-dot" aria-hidden="true"></span>
+              <span data-i18n="trustNoWater">No Extra Water Weight</span>
+            </li>
+            <li class="trust-item">
+              <span class="trust-dot" aria-hidden="true"></span>
+              <span data-i18n="trustHygiene">Clean &amp; Hygienic</span>
+            </li>
+            <li class="trust-item">
+              <span class="trust-dot trust-dot-green" aria-hidden="true"></span>
+              <span data-i18n="trustHalal">Cut the Halal Way</span>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. DELIVERY AND PAYMENT SECTION -->
+    <section id="delivery" class="section section-light reveal" aria-labelledby="delivery-heading">
+      <div class="container">
+        <div class="section-header">
+          <h2 id="delivery-heading" class="section-title" data-i18n="deliveryTitle">Delivery &amp; Payment</h2>
+          <p class="section-subtitle" data-i18n="deliverySubtitle">Pick up directly at our Konavattam shop or get fresh chicken delivered to your doorstep.</p>
+        </div>
+
+        <div class="delivery-grid">
+          <div class="info-card">
+            <div class="info-icon-box" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path fill="currentColor" d="M18.92 6.01C18.72 5.42 18.16 5 17.5 5h-11c-.66 0-1.21.42-1.42 1.01L3 12v8a1 1 0 0 0 1 1h1a1 1 0 0 0 1-1v-1h12v1a1 1 0 0 0 1 1h1a1 1 0 0 0 1-1v-8l-2.08-5.99zM6.5 16a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3zm11 0a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3zM5 11l1.5-4.5h11L19 11H5z"/></svg>
+            </div>
+            <h3 class="info-title" data-i18n="delPickupTitle">Pickup &amp; Home Delivery</h3>
+            <p class="info-desc" data-i18n="delPickupDesc">Pickup at the shop and home delivery both available every day during shop hours.</p>
+          </div>
+
+          <div class="info-card info-card-highlight">
+            <div class="info-icon-box info-icon-green" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path fill="currentColor" d="M12 2a10 10 0 1 0 10 10A10 10 0 0 0 12 2zm-1 15-4-4 1.41-1.41L11 14.17l5.59-5.59L18 10z"/></svg>
+            </div>
+            <h3 class="info-title" data-i18n="delFreeTitle">Free Delivery (Within 6 km)</h3>
+            <p class="info-desc" data-i18n="delFreeDesc">Free delivery within 6 km of the shop for orders above 1 kg.</p>
+          </div>
+
+          <div class="info-card">
+            <div class="info-icon-box info-icon-yellow" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path fill="currentColor" d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-2h2v2zm0-4h-2V7h2v6z"/></svg>
+            </div>
+            <h3 class="info-title" data-i18n="delChargeTitle">Orders Below 1 kg</h3>
+            <p class="info-desc" data-i18n="delChargeDesc">Orders below 1 kg: ₹20 delivery charge.</p>
+          </div>
+        </div>
+
+        <div class="payment-panel">
+          <h3 class="payment-heading" data-i18n="paymentHeading">Payments Accepted</h3>
+          <ul class="payment-list">
+            <li class="payment-pill" data-i18n="payCash">Cash</li>
+            <li class="payment-pill" data-i18n="payUpi">UPI</li>
+            <li class="payment-pill" data-i18n="payGpay">GPay</li>
+            <li class="payment-pill" data-i18n="payPhonepe">PhonePe</li>
+            <li class="payment-pill" data-i18n="payPaytm">Paytm</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. CUSTOMER REVIEW SECTION -->
+    <section id="reviews" class="section section-tinted reveal" aria-labelledby="reviews-heading">
+      <div class="container">
+        <div class="section-header">
+          <h2 id="reviews-heading" class="section-title" data-i18n="reviewsTitle">Customer Reviews</h2>
+          <p class="section-subtitle" data-i18n="reviewsSubtitle">What our regular customers say about our quality, weight, and daily rates.</p>
+        </div>
+
+        <div id="reviews-grid" class="reviews-grid">
+          <!-- Rendered dynamically from REVIEWS array in script.js -->
+        </div>
+
+        <div id="google-reviews-wrap" class="reviews-cta-wrap" hidden>
+          <a id="google-reviews-link" href="#" target="_blank" rel="noopener" class="btn btn-outline-red">
+            <span data-i18n="seeMoreReviews">See more reviews on Google Maps</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. CONTACT AND LOCATION SECTION -->
+    <section id="contact" class="section section-light reveal" aria-labelledby="contact-heading">
+      <div class="container">
+        <div class="section-header">
+          <h2 id="contact-heading" class="section-title" data-i18n="contactTitle">Contact &amp; Location</h2>
+          <p class="section-subtitle" data-i18n="contactSubtitle">Visit our shop on Bangalore Road, Konavattam, or call us for quick pickup and delivery.</p>
+        </div>
+
+        <div class="contact-grid">
+          <div class="contact-details-card">
+            <div class="contact-row">
+              <div class="contact-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24"><path fill="currentColor" d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg>
+              </div>
+              <div>
+                <h3 class="contact-label" data-i18n="addressLabel">Shop Address</h3>
+                <p class="contact-value" data-i18n="addressValue">200/1, Bangalore Road, Konavattam, Vellore, Tamil Nadu 632013</p>
+              </div>
+            </div>
+
+            <div class="contact-row">
+              <div class="contact-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24"><path fill="currentColor" d="M12 2a10 10 0 1 0 10 10A10 10 0 0 0 12 2zm1 10.41 3.29 3.3-1.41 1.41L11 13.24V7h2z"/></svg>
+              </div>
+              <div>
+                <h3 class="contact-label" data-i18n="timingsLabel">Shop Timings</h3>
+                <p class="contact-value" data-i18n="timingsValue">Open every day, 4:00 am to 3:30 pm</p>
+              </div>
+            </div>
+
+            <div class="contact-row">
+              <div class="contact-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24"><path fill="currentColor" d="M6.62 10.79a15.05 15.05 0 0 0 6.59 6.59l2.2-2.2a1 1 0 0 1 1.01-.24c1.12.37 2.33.57 3.58.57a1 1 0 0 1 1 1V20a1 1 0 0 1-1 1C10.61 21 3 13.39 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.46.57 3.58a1 1 0 0 1-.25 1.01l-2.2 2.2z"/></svg>
+              </div>
+              <div>
+                <h3 class="contact-label" data-i18n="phoneLabel">Phone &amp; WhatsApp</h3>
+                <p class="contact-value">
+                  <a href="tel:+919952395634" class="contact-phone-link">+91 99523 95634</a>
+                </p>
+              </div>
+            </div>
+
+            <div class="contact-actions">
+              <a href="tel:+919952395634" class="btn btn-red">
+                <span data-i18n="callNow">Call now</span>
+              </a>
+              <a id="contact-whatsapp-btn" href="https://wa.me/919952395634?text=Hello%20ASM%20Chicken%20Centre%2C%20I%20would%20like%20to%20place%20an%20order." target="_blank" rel="noopener" class="btn btn-yellow">
+                <span data-i18n="orderWhatsApp">Order on WhatsApp</span>
+              </a>
+            </div>
+          </div>
+
+          <div class="map-panel">
+            <div class="map-frame-wrap">
+              <iframe
+                title="ASM Chicken Centre Location Map"
+                src="https://www.google.com/maps?q=200/1+Bangalore+Road+Konavattam+Vellore+632013&output=embed"
+                loading="lazy"
+                referrerpolicy="no-referrer-when-downgrade"
+                allowfullscreen>
+              </iframe>
+            </div>
+            <div class="map-fallback">
+              <a href="https://www.google.com/maps/search/?api=1&query=200%2F1+Bangalore+Road+Konavattam+Vellore+Tamil+Nadu+632013" target="_blank" rel="noopener" class="btn btn-red btn-full">
+                <svg class="btn-icon" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M21.71 11.29l-9-9a1 1 0 0 0-1.42 0l-9 9a1 1 0 0 0 0 1.42l9 9a1 1 0 0 0 1.42 0l9-9a1 1 0 0 0 0-1.42zM14 14.5V12h-4v3H8v-4a1 1 0 0 1 1-1h5V7.5l3.5 3.5-3.5 3.5z"/></svg>
+                <span data-i18n="getDirections">Get directions</span>
+              </a>
+              <p class="map-fallback-note" data-i18n="mapFallbackNote">Tap "Get directions" above if the map preview does not load on slow data.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- 8. FOOTER (Charcoal Accent Section #2) -->
+  <footer class="site-footer section-charcoal">
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <div class="footer-brand-row">
+          <img src="asm-chicken-centre-logo.svg?v=2" alt="ASM Chicken Centre logo" class="footer-logo" width="56" height="56">
+          <div>
+            <p class="footer-shop-name" data-i18n="shopName">ASM Chicken Centre</p>
+            <span class="halal-badge halal-badge-sm">
+              <svg class="badge-icon" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M9 16.17 4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>
+              <span data-i18n="halalBadge">100% Halal Cut</span>
+            </span>
+          </div>
+        </div>
+        <p id="fssai-container" class="footer-fssai" hidden></p>
+      </div>
+
+      <div class="footer-info">
+        <p data-i18n="addressValue">200/1, Bangalore Road, Konavattam, Vellore, Tamil Nadu 632013</p>
+        <p data-i18n="timingsValue">Open every day, 4:00 am to 3:30 pm</p>
+        <p><a href="tel:+919952395634" class="footer-link">+91 99523 95634</a></p>
+      </div>
+
+      <div class="footer-meta">
+        <div id="social-links" class="social-links" hidden>
+          <a id="instagram-link" href="#" target="_blank" rel="noopener" class="social-link" aria-label="Instagram" hidden>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M7.8 2h8.4C19.4 2 22 4.6 22 7.8v8.4a5.8 5.8 0 0 1-5.8 5.8H7.8C4.6 22 2 19.4 2 16.2V7.8A5.8 5.8 0 0 1 7.8 2m-.2 2A3.6 3.6 0 0 0 4 7.6v8.8C4 18.39 5.61 20 7.6 20h8.8a3.6 3.6 0 0 0 3.6-3.6V7.6C20 5.61 18.39 4 16.4 4H7.6m9.65 1.5a1.25 1.25 0 0 1 1.25 1.25A1.25 1.25 0 0 1 17.25 8 1.25 1.25 0 0 1 16 6.75a1.25 1.25 0 0 1 1.25-1.25M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3z"/></svg>
+          </a>
+          <a id="facebook-link" href="#" target="_blank" rel="noopener" class="social-link" aria-label="Facebook" hidden>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2.04c-5.5 0-10 4.49-10 10.02 0 5 3.66 9.15 8.44 9.9v-7H7.9v-2.9h2.54V9.85c0-2.51 1.49-3.89 3.78-3.89 1.09 0 2.23.19 2.23.19v2.47h-1.26c-1.24 0-1.63.77-1.63 1.56v1.88h2.78l-.45 2.9h-2.33v7a10 10 0 0 0 8.44-9.9c0-5.53-4.5-10.02-10-10.02z"/></svg>
+          </a>
+        </div>
+        <p class="footer-copyright" data-i18n="footerRights">© 2026 ASM Chicken Centre</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Mobile Floating WhatsApp Button -->
+  <a id="floating-whatsapp" href="https://wa.me/919952395634?text=Hello%20ASM%20Chicken%20Centre%2C%20I%20would%20like%20to%20place%20an%20order." target="_blank" rel="noopener" class="floating-whatsapp" aria-label="Order on WhatsApp">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12.04 2a10 10 0 0 0-8.66 15l-1.35 4.93 5.05-1.32A10 10 0 1 0 12.04 2zm5.82 14.12c-.25.7-1.43 1.34-1.98 1.42-.52.08-1.18.11-1.9-.12-.44-.14-1-.33-1.72-.64-3.02-1.3-4.99-4.35-5.14-4.55-.15-.2-1.23-1.64-1.23-3.13 0-1.49.78-2.22 1.06-2.52.28-.3.6-.38.8-.38h.58c.19 0 .44-.07.69.52.25.61.86 2.1.94 2.25.07.15.12.33.02.53-.1.2-.15.33-.3.5-.15.18-.32.4-.45.54-.15.15-.31.31-.13.61.18.3.79 1.3 1.7 2.11 1.17 1.04 2.15 1.36 2.45 1.51.3.15.48.13.66-.08.18-.2.76-.88.96-1.18.2-.3.4-.25.68-.15.28.1 1.77.83 2.07.98.3.15.5.23.58.35.08.13.08.73-.17 1.43z"/></svg>
+  </a>
+</body>
+</html>
