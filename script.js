@@ -22,8 +22,18 @@ const REVIEWS = [
     name: "Chan Basha",
     rating: 5,
     textKey: "review1Text",
-    text: "Good at quantity and quality. Quality as best as the rate of it."
-  }
+    text: "Good at quantity and quality. Quality as best as the rate of it.",
+  },
+  {
+    name: "Syed123",
+    rating: 5,
+    text: "good quality and also good quantity . Nothing bad everything is good . This is the good shop for buying . it worth it.",
+  },
+  {
+    name: "Arshad Asm",
+    rating: 5,
+    text: "such a good shop with good quantity and also with the highest quality meat and everything . Really loved it",
+  },
 ];
 
 const WHATSAPP_NUMBER = "919952395634";
@@ -38,7 +48,7 @@ const MENU_ITEMS = [
   { rateKey: "boneless", titleKey: "itemBonelessTitle", isEgg: false },
   { rateKey: "chicken-legs", titleKey: "itemLegsTitle", isEgg: false },
   { rateKey: "chicken-wings", titleKey: "itemWingsTitle", isEgg: false },
-  { rateKey: "eggs", titleKey: "itemEggsTitle", isEgg: true }
+  { rateKey: "eggs", titleKey: "itemEggsTitle", isEgg: true },
 ];
 
 let currentLang = "en";
@@ -90,7 +100,8 @@ function t(key, lang = currentLang) {
  */
 function formatRateText(rateKey, isEgg, lang = currentLang) {
   const rates = window.ASM_RATES || {};
-  const rawValue = typeof rates[rateKey] === "string" ? rates[rateKey].trim() : "";
+  const rawValue =
+    typeof rates[rateKey] === "string" ? rates[rateKey].trim() : "";
 
   if (!rawValue) {
     return t("priceAsk", lang);
@@ -105,7 +116,9 @@ function formatRateText(rateKey, isEgg, lang = currentLang) {
 
   const perKg = t("perKg", lang);
   const alreadyHasUnit = rawValue.includes("/");
-  return alreadyHasUnit ? `${prefix} ${withRupee}` : `${prefix} ${withRupee}${perKg}`;
+  return alreadyHasUnit
+    ? `${prefix} ${withRupee}`
+    : `${prefix} ${withRupee}${perKg}`;
 }
 
 /**
@@ -118,7 +131,9 @@ function updateMenuPricesAndLinks(lang = currentLang) {
       priceEl.textContent = formatRateText(item.rateKey, item.isEgg, lang);
     }
 
-    const orderBtn = document.querySelector(`[data-order-item="${item.titleKey}"]`);
+    const orderBtn = document.querySelector(
+      `[data-order-item="${item.titleKey}"]`,
+    );
     if (orderBtn) {
       const itemName = t(item.titleKey, lang);
       const message = `${t("whatsappOrderPrefix", lang)} ${itemName}`;
@@ -149,7 +164,8 @@ function updateRatesStrip(lang = currentLang) {
 
   const rates = window.ASM_RATES || {};
   const filledItems = MENU_ITEMS.filter((item) => {
-    const val = typeof rates[item.rateKey] === "string" ? rates[item.rateKey].trim() : "";
+    const val =
+      typeof rates[item.rateKey] === "string" ? rates[item.rateKey].trim() : "";
     return val !== "";
   });
 
@@ -164,7 +180,10 @@ function updateRatesStrip(lang = currentLang) {
       const title = t(item.titleKey, lang);
       const raw = rates[item.rateKey].trim();
       const withRupee = raw.startsWith("₹") ? raw : `₹${raw}`;
-      const displayPrice = item.isEgg || raw.includes("/") ? withRupee : `${withRupee}${t("perKg", lang)}`;
+      const displayPrice =
+        item.isEgg || raw.includes("/")
+          ? withRupee
+          : `${withRupee}${t("perKg", lang)}`;
       return `<span class="rate-chip"><span>${escapeHtml(title)}:</span> <strong>${escapeHtml(displayPrice)}</strong></span>`;
     })
     .join("");
@@ -185,7 +204,9 @@ function renderReviews(lang = currentLang) {
   grid.innerHTML = REVIEWS.map((review) => {
     const starsCount = Math.max(1, Math.min(5, Number(review.rating) || 5));
     const stars = starSvg.repeat(starsCount);
-    const quoteText = review.textKey ? t(review.textKey, lang) || review.text : review.text;
+    const quoteText = review.textKey
+      ? t(review.textKey, lang) || review.text
+      : review.text;
     const verifiedLabel = t("verifiedCustomer", lang);
 
     return `
@@ -202,7 +223,8 @@ function renderReviews(lang = currentLang) {
 
   const reviewsWrap = document.getElementById("google-reviews-wrap");
   const reviewsLink = document.getElementById("google-reviews-link");
-  const cleanUrl = typeof GOOGLE_REVIEWS_URL === "string" ? GOOGLE_REVIEWS_URL.trim() : "";
+  const cleanUrl =
+    typeof GOOGLE_REVIEWS_URL === "string" ? GOOGLE_REVIEWS_URL.trim() : "";
 
   if (reviewsWrap && reviewsLink) {
     if (cleanUrl) {
@@ -219,7 +241,8 @@ function renderReviews(lang = currentLang) {
  */
 function updateFooterExtras(lang = currentLang) {
   const fssaiEl = document.getElementById("fssai-container");
-  const cleanFssai = typeof FSSAI_NUMBER === "string" ? FSSAI_NUMBER.trim() : "";
+  const cleanFssai =
+    typeof FSSAI_NUMBER === "string" ? FSSAI_NUMBER.trim() : "";
   if (fssaiEl) {
     if (cleanFssai) {
       fssaiEl.textContent = `${t("fssaiPrefix", lang)} ${cleanFssai}`;
@@ -289,7 +312,8 @@ function updateOpenStatus(lang = currentLang) {
  * Apply translations to all [data-i18n], [data-i18n-alt], and [data-i18n-aria] elements.
  */
 function applyLanguage(lang) {
-  const validLang = window.ASM_TRANSLATIONS && window.ASM_TRANSLATIONS[lang] ? lang : "en";
+  const validLang =
+    window.ASM_TRANSLATIONS && window.ASM_TRANSLATIONS[lang] ? lang : "en";
   currentLang = validLang;
 
   document.documentElement.lang = validLang;
@@ -351,7 +375,9 @@ function setupHeroSlider() {
 
   if (!slider || !track || slides.length === 0) return;
 
-  const prefersReduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const prefersReduced = window.matchMedia(
+    "(prefers-reduced-motion: reduce)",
+  ).matches;
   let activeIndex = 0;
   let timerId = null;
   let touchStartX = 0;
@@ -433,24 +459,32 @@ function setupHeroSlider() {
   });
 
   // Mobile swipe & pause on touch
-  slider.addEventListener("touchstart", (event) => {
-    stopAutoPlay();
-    if (event.touches && event.touches.length === 1) {
-      touchStartX = event.touches[0].clientX;
-      touchStartY = event.touches[0].clientY;
-    }
-  }, { passive: true });
-
-  slider.addEventListener("touchend", (event) => {
-    if (event.changedTouches && event.changedTouches.length === 1) {
-      const dx = event.changedTouches[0].clientX - touchStartX;
-      const dy = event.changedTouches[0].clientY - touchStartY;
-      if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy)) {
-        goToSlide(dx < 0 ? activeIndex + 1 : activeIndex - 1);
+  slider.addEventListener(
+    "touchstart",
+    (event) => {
+      stopAutoPlay();
+      if (event.touches && event.touches.length === 1) {
+        touchStartX = event.touches[0].clientX;
+        touchStartY = event.touches[0].clientY;
       }
-    }
-    startAutoPlay();
-  }, { passive: true });
+    },
+    { passive: true },
+  );
+
+  slider.addEventListener(
+    "touchend",
+    (event) => {
+      if (event.changedTouches && event.changedTouches.length === 1) {
+        const dx = event.changedTouches[0].clientX - touchStartX;
+        const dy = event.changedTouches[0].clientY - touchStartY;
+        if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy)) {
+          goToSlide(dx < 0 ? activeIndex + 1 : activeIndex - 1);
+        }
+      }
+      startAutoPlay();
+    },
+    { passive: true },
+  );
 
   goToSlide(0);
   startAutoPlay();
@@ -512,7 +546,9 @@ function setupYearsCounter() {
   if (!counterEl || !aboutSection) return;
 
   const target = Number(counterEl.getAttribute("data-target")) || 20;
-  const prefersReduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const prefersReduced = window.matchMedia(
+    "(prefers-reduced-motion: reduce)",
+  ).matches;
 
   if (prefersReduced || !("IntersectionObserver" in window)) {
     counterEl.textContent = `${target}+`;
@@ -545,7 +581,7 @@ function setupYearsCounter() {
         }
       });
     },
-    { threshold: 0.25 }
+    { threshold: 0.25 },
   );
 
   observer.observe(aboutSection);
@@ -556,7 +592,9 @@ function setupYearsCounter() {
  */
 function setupSectionReveal() {
   const revealEls = document.querySelectorAll(".reveal");
-  const prefersReduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const prefersReduced = window.matchMedia(
+    "(prefers-reduced-motion: reduce)",
+  ).matches;
 
   if (prefersReduced || !("IntersectionObserver" in window)) {
     revealEls.forEach((el) => el.classList.add("is-visible"));
@@ -572,7 +610,7 @@ function setupSectionReveal() {
         }
       });
     },
-    { threshold: 0.1 }
+    { threshold: 0.1 },
   );
 
   revealEls.forEach((el) => observer.observe(el));
